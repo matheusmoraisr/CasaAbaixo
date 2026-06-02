@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="UnderHouse - pecas selecionadas com atendimento direto pelo WhatsApp."
+    />
+    <title>UnderHouse</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="inicio">
+      <nav class="nav" aria-label="Menu principal">
+        <a class="brand" href="#inicio" aria-label="UnderHouse">
+          <span class="logo-crop" aria-hidden="true"></span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#estoque">Em estoque</a>
+          <a href="#atendimento">Atendimento</a>
+        </div>
+
+        <a
+          class="nav-whatsapp"
+          href="https://wa.me/5521983528040?text=Ola%2C%20vim%20do%20site%20da%20UnderHouse."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <span class="logo-crop hero-logo" aria-hidden="true"></span>
+          <p class="eyebrow">Drop dispon&iacute;vel</p>
+          <h1 id="hero-title">UnderHouse</h1>
+          <p>Pe&ccedil;as selecionadas, marcas mundiais e pedido fechado direto pelo WhatsApp.</p>
+          <a class="button primary" href="#estoque">Ver estoque</a>
+        </div>
+      </section>
+
+      <section class="feature-strip" aria-label="Diferenciais">
+        <span>Marcas mundiais</span>
+        <span>Qualidade premium</span>
+        <span>Edi&ccedil;&otilde;es limitadas</span>
+        <span>Importado para voc&ecirc;</span>
+      </section>
+
+      <section class="stock" id="estoque" aria-labelledby="stock-title">
+        <div class="section-head stock-head">
+          <div>
+            <p class="eyebrow">Pronta entrega</p>
+            <h2 id="stock-title">Em estoque</h2>
+          </div>
+
+          <label class="search-box" for="product-search">
+            <span>Buscar</span>
+            <input
+              id="product-search"
+              type="search"
+              placeholder="Nome, marca ou tamanho"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+
+        <div class="shop-layout">
+          <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+          <aside class="cart-panel" aria-labelledby="cart-title">
+            <div class="cart-header">
+              <div>
+                <p class="eyebrow">Pedido &uacute;nico</p>
+                <h2 id="cart-title">Carrinho</h2>
+              </div>
+              <strong id="cart-count">0</strong>
+            </div>
+
+            <div class="cart-items" id="cart-items">
+              <p class="empty-cart">Adicione uma pe&ccedil;a para montar a mensagem do pedido.</p>
+            </div>
+
+            <div class="cart-footer">
+              <div class="cart-total">
+                <span>Total</span>
+                <strong id="cart-total">R$ 0,00</strong>
+              </div>
+              <button class="button primary cart-checkout" id="checkout-button" type="button" disabled>
+                Finalizar no WhatsApp
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="contact-band" id="atendimento">
+        <div>
+          <p class="eyebrow">Atendimento direto</p>
+          <h2>Gostou de uma pe&ccedil;a?</h2>
+          <p>Use o carrinho para enviar um pedido pronto ou chame no WhatsApp para tirar d&uacute;vidas.</p>
+        </div>
+        <a
+          class="button primary"
+          href="https://wa.me/5521983528040?text=Ola%2C%20quero%20tirar%20uma%20duvida%20sobre%20os%20produtos."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Falar agora
+        </a>
+      </section>
+    </main>
+
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/5521983528040?text=Ola%2C%20vim%20do%20site%20da%20UnderHouse."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Fale conosco no WhatsApp"
+    >
+      WhatsApp
+    </a>
+
+    <footer class="footer">
+      <span class="logo-crop footer-logo" aria-hidden="true"></span>
+      <p>UnderHouse. Cat&aacute;logo limpo, atendimento r&aacute;pido e compra pelo WhatsApp.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
