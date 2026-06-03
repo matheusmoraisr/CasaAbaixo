@@ -1,57 +1,9 @@
-const whatsappNumber = "5521983528040";
-
-const products = [
-  {
-    id: "af1-chrome-hearts",
-    name: "AF1 x Nocta X Chrome Hearts",
-    details: ["Tamanho 41"],
-    price: 500,
-    images: ["Products/AF1 CHROME HEARTS.jpeg"],
-    keywords: "tenis sneaker nike nocta chrome hearts tamanho 41",
-  },
-  {
-    id: "colete-mertra",
-    name: "Colete Mertra",
-    details: ["Dupla face", "Tamanho M"],
-    price: 300,
-    images: ["Products/WhatsApp Image 2026-06-02 at 01.12.42.jpeg"],
-    keywords: "colete mertra dupla face tamanho m",
-  },
-  {
-    id: "camiseta-chrome-hearts",
-    name: "Camiseta Chrome Hearts",
-    details: ["Tamanho M", "De: R$ 200,00"],
-    price: 120,
-    images: ["Products/Chrome herts blu.jpeg"],
-    keywords: "camiseta camisa chrome hearts azul tamanho m",
-  },
-  {
-    id: "conjunto-5mc2",
-    name: "Conjunto 5mc2",
-    details: ["Cal\u00e7a e casaco moletom", "Tamanho XL"],
-    price: 350,
-    images: ["Products/WhatsApp Image 2026-06-02 at 01.12.41.jpeg", "Products/Purple moletom.jpeg"],
-    keywords: "conjunto 5mc2 calca casaco moletom purple tamanho xl",
-  },
-  {
-    id: "camiseta-hellstar",
-    name: "Camiseta Hellstar",
-    details: ["Tamanho G"],
-    price: 180,
-    images: ["Products/Hellstar shirt.jpeg"],
-    keywords: "camiseta camisa hellstar tamanho g",
-  },
-  {
-    id: "camiseta-sp5der",
-    name: "Camiseta Sp5der",
-    details: ["Batch Akdinji", "Tamanho M - Nova"],
-    price: 140,
-    images: ["Products/SP5DER SHIRT.jpeg"],
-    keywords: "camiseta camisa sp5der spider batch akdinji tamanho m nova",
-  },
-];
+const whatsappNumber = window.whatsappNumber;
+const products = window.products || [];
 
 const productGrid = document.querySelector("#product-grid");
+const accessoryGrid = document.querySelector("#accessory-grid");
+const comingSoonGrid = document.querySelector("#coming-soon-grid");
 const searchInput = document.querySelector("#product-search");
 const cartItems = document.querySelector("#cart-items");
 const cartCount = document.querySelector("#cart-count");
@@ -65,66 +17,104 @@ const formatCurrency = (value) =>
     currency: "BRL",
   });
 
+const getProductSizeText = (product, selectedSize) =>
+  product.sizeOptions && selectedSize ? `Tamanho ${selectedSize}` : product.size;
+
+const getCartKey = (productId, selectedSize) => `${productId}::${selectedSize || ""}`;
+
 const createMedia = (product) => {
+  const productUrl = `product.html?id=${encodeURIComponent(product.id)}`;
+
   if (product.images.length > 1) {
     return `
-      <div class="image-pair">
+      <a class="product-media image-pair" href="${productUrl}" aria-label="Ver detalhes de ${product.name}">
         ${product.images
           .map((image) => `<img src="${image}" alt="${product.name}" loading="lazy" />`)
           .join("")}
-      </div>
+      </a>
     `;
   }
 
   return `
-    <div class="product-media">
+    <a class="product-media" href="${productUrl}" aria-label="Ver detalhes de ${product.name}">
       <img src="${product.images[0]}" alt="${product.name}" loading="lazy" />
-    </div>
+    </a>
   `;
+};
+
+const createSizeOptions = (product) => {
+  if (!product.sizeOptions) {
+    return "";
+  }
+
+  return `
+    <label class="size-select">
+      <span>Tamanho</span>
+      <select data-size-select="${product.id}">
+        ${product.sizeOptions.map((size) => `<option value="${size}">${size}</option>`).join("")}
+      </select>
+    </label>
+  `;
+};
+
+const createProductCard = (product) => `
+  <article class="product-card">
+    ${createMedia(product)}
+    <div class="product-info">
+      <h3><a href="product.html?id=${encodeURIComponent(product.id)}">${product.name}</a></h3>
+      <div class="product-details">
+        ${product.description && !product.hideDescriptionOnCard ? `<p>${product.description}</p>` : ""}
+        ${product.size && !product.hideSizeOnCard ? `<p>${product.size}</p>` : ""}
+        ${product.availability ? `<p class="stock-label">${product.availability}</p>` : ""}
+        ${product.stockLabel ? `<p class="stock-label">${product.stockLabel}</p>` : ""}
+        ${createSizeOptions(product)}
+      </div>
+      <strong>${formatCurrency(product.price)}${product.priceNote ? ` ${product.priceNote}` : ""}</strong>
+    </div>
+    <div class="card-actions">
+      <a class="button" href="product.html?id=${encodeURIComponent(product.id)}">Detalhes</a>
+      <button class="button" type="button" data-add-to-cart="${product.id}">Adicionar</button>
+    </div>
+  </article>
+`;
+
+const renderProductList = (grid, productList, emptyMessage) => {
+  if (!grid) {
+    return;
+  }
+
+  if (!productList.length) {
+    grid.innerHTML = `<p class="empty-results">${emptyMessage}</p>`;
+    return;
+  }
+
+  grid.innerHTML = productList.map(createProductCard).join("");
 };
 
 const renderProducts = () => {
   const query = searchInput.value.trim().toLowerCase();
   const filteredProducts = products.filter((product) => {
-    const searchableText = `${product.name} ${product.details.join(" ")} ${product.keywords}`.toLowerCase();
+    const searchableText = `${product.name} ${product.description} ${product.size} ${
+      product.stockLabel || ""
+    } ${product.keywords}`.toLowerCase();
     return searchableText.includes(query);
   });
 
-  if (!filteredProducts.length) {
-    productGrid.innerHTML = '<p class="empty-results">Nenhuma pe\u00e7a encontrada com essa busca.</p>';
-    return;
-  }
+  const stockProducts = filteredProducts.filter((product) => (product.category || "stock") === "stock");
+  const accessoryProducts = filteredProducts.filter((product) => product.category === "accessory");
+  const comingSoonProducts = filteredProducts.filter((product) => product.category === "coming-soon");
 
-  productGrid.innerHTML = filteredProducts
-    .map(
-      (product) => `
-        <article class="product-card">
-          ${createMedia(product)}
-          <div class="product-info">
-            <h3>${product.name}</h3>
-            ${product.details
-              .map((detail) => {
-                const oldPriceClass = detail.startsWith("De:") ? ' class="old-price"' : "";
-                return `<p${oldPriceClass}>${detail}</p>`;
-              })
-              .join("")}
-            <strong>${formatCurrency(product.price)}</strong>
-          </div>
-          <button class="button" type="button" data-add-to-cart="${product.id}">
-            Adicionar
-          </button>
-        </article>
-      `
-    )
-    .join("");
+  renderProductList(productGrid, stockProducts, "Nenhuma pe\u00e7a encontrada com essa busca.");
+  renderProductList(accessoryGrid, accessoryProducts, "Nenhum acess\u00f3rio encontrado com essa busca.");
+  renderProductList(comingSoonGrid, comingSoonProducts, "A caminho do Brasil.");
 };
 
 const getCartTotal = () =>
   [...cart.values()].reduce((total, item) => total + item.product.price * item.quantity, 0);
 
 const renderCart = () => {
-  const cartEntries = [...cart.values()];
-  const itemCount = cartEntries.reduce((total, item) => total + item.quantity, 0);
+  const cartEntries = [...cart.entries()];
+  const itemCount = cartEntries.reduce((total, [, item]) => total + item.quantity, 0);
 
   cartCount.textContent = itemCount;
   cartTotal.textContent = formatCurrency(getCartTotal());
@@ -137,13 +127,13 @@ const renderCart = () => {
 
   cartItems.innerHTML = cartEntries
     .map(
-      ({ product, quantity }) => `
+      ([cartKey, { product, quantity, selectedSize }]) => `
         <div class="cart-item">
           <div>
             <h3>${quantity}x ${product.name}</h3>
-            <p>${product.details.join(" / ")} - ${formatCurrency(product.price)}</p>
+            <p>${[product.description, getProductSizeText(product, selectedSize)].filter(Boolean).join(" / ")} - ${formatCurrency(product.price)}</p>
           </div>
-          <button class="remove-item" type="button" data-remove-from-cart="${product.id}" aria-label="Remover ${product.name}">
+          <button class="remove-item" type="button" data-remove-from-cart="${cartKey}" aria-label="Remover ${product.name}">
             X
           </button>
         </div>
@@ -152,33 +142,36 @@ const renderCart = () => {
     .join("");
 };
 
-const addToCart = (productId) => {
+const addToCart = (productId, selectedSize = "") => {
   const product = products.find((item) => item.id === productId);
 
   if (!product) {
     return;
   }
 
-  const currentItem = cart.get(productId);
-  cart.set(productId, {
+  const cartKey = getCartKey(productId, selectedSize);
+  const currentItem = cart.get(cartKey);
+  cart.set(cartKey, {
     product,
+    selectedSize,
     quantity: currentItem ? currentItem.quantity + 1 : 1,
   });
   renderCart();
 };
 
-const removeFromCart = (productId) => {
-  const currentItem = cart.get(productId);
+const removeFromCart = (cartKey) => {
+  const currentItem = cart.get(cartKey);
 
   if (!currentItem) {
     return;
   }
 
   if (currentItem.quantity === 1) {
-    cart.delete(productId);
+    cart.delete(cartKey);
   } else {
-    cart.set(productId, {
+    cart.set(cartKey, {
       product: currentItem.product,
+      selectedSize: currentItem.selectedSize,
       quantity: currentItem.quantity - 1,
     });
   }
@@ -193,14 +186,15 @@ const checkout = () => {
     return;
   }
 
-  const orderLines = cartEntries.map(({ product, quantity }) => {
-    return `- ${quantity}x ${product.name} (${product.details.join(" / ")}) - ${formatCurrency(
+  const orderLines = cartEntries.map(({ product, quantity, selectedSize }) => {
+    const productDetails = [product.description, getProductSizeText(product, selectedSize)].filter(Boolean).join(" / ");
+    return `- ${quantity}x ${product.name} (${productDetails}) - ${formatCurrency(
       product.price * quantity
     )}`;
   });
 
   const message = [
-    "Ola, vim do site da UnderHouse e quero fechar este pedido:",
+    "Ol\u00e1, vim do site da UnderHouse e quero fechar este pedido:",
     ...orderLines,
     `Total: ${formatCurrency(getCartTotal())}`,
   ].join("\n");
@@ -221,15 +215,23 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
-productGrid.addEventListener("click", (event) => {
+const handleProductGridClick = (event) => {
   const button = event.target.closest("[data-add-to-cart]");
 
   if (!button) {
     return;
   }
 
-  addToCart(button.dataset.addToCart);
-});
+  const card = button.closest(".product-card");
+  const sizeSelect = card ? card.querySelector("[data-size-select]") : null;
+  addToCart(button.dataset.addToCart, sizeSelect ? sizeSelect.value : "");
+};
+
+productGrid.addEventListener("click", handleProductGridClick);
+
+if (accessoryGrid) {
+  accessoryGrid.addEventListener("click", handleProductGridClick);
+}
 
 cartItems.addEventListener("click", (event) => {
   const button = event.target.closest("[data-remove-from-cart]");

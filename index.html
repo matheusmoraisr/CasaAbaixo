@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="UnderHouse - pecas selecionadas com atendimento direto pelo WhatsApp."
+      content="UnderHouse - pe&ccedil;as selecionadas com atendimento direto pelo WhatsApp."
     />
     <title>UnderHouse</title>
     <link rel="stylesheet" href="styles.css" />
@@ -19,25 +19,25 @@
 
         <div class="nav-links">
           <a href="#estoque">Em estoque</a>
+          <a href="#acessorios">Acess&oacute;rios</a>
+          <a href="#em-breve">Em breve</a>
           <a href="#atendimento">Atendimento</a>
         </div>
 
-        <a
-          class="nav-whatsapp"
-          href="https://wa.me/5521983528040?text=Ola%2C%20vim%20do%20site%20da%20UnderHouse."
+        <a class="nav-whatsapp"
+          href="https://wa.me/559284780614?text=Ol%C3%A1%2C%20vim%20do%20site%20da%20UnderHouse."
           target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp
+          rel="noopener noreferrer">
+          Saiba mais
         </a>
       </nav>
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero underground-hero" aria-labelledby="hero-title">
         <div class="hero-content">
           <span class="logo-crop hero-logo" aria-hidden="true"></span>
-          <p class="eyebrow">Drop dispon&iacute;vel</p>
+          <p class="eyebrow">Lan&ccedil;amento dispon&iacute;vel</p>
           <h1 id="hero-title">UnderHouse</h1>
           <p>Pe&ccedil;as selecionadas, marcas mundiais e pedido fechado direto pelo WhatsApp.</p>
           <a class="button primary" href="#estoque">Ver estoque</a>
@@ -98,6 +98,28 @@
         </div>
       </section>
 
+      <section class="stock accessory-stock" id="acessorios" aria-labelledby="accessory-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Complementos</p>
+            <h2 id="accessory-title">Acess&oacute;rios</h2>
+          </div>
+        </div>
+
+        <div class="product-grid" id="accessory-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="stock coming-soon-stock" id="em-breve" aria-labelledby="coming-soon-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">A caminho do Brasil</p>
+            <h2 id="coming-soon-title">Em breve</h2>
+          </div>
+        </div>
+
+        <div class="product-grid" id="coming-soon-grid" aria-live="polite"></div>
+      </section>
+
       <section class="contact-band" id="atendimento">
         <div>
           <p class="eyebrow">Atendimento direto</p>
@@ -106,7 +128,7 @@
         </div>
         <a
           class="button primary"
-          href="https://wa.me/5521983528040?text=Ola%2C%20quero%20tirar%20uma%20duvida%20sobre%20os%20produtos."
+          href="https://wa.me/559284780614?text=Ol%C3%A1%2C%20quero%20tirar%20uma%20d%C3%BAvida%20sobre%20os%20produtos."
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -117,7 +139,7 @@
 
     <a
       class="whatsapp-float"
-      href="https://wa.me/5521983528040?text=Ola%2C%20vim%20do%20site%20da%20UnderHouse."
+      href="https://wa.me/559284780614?text=Ol%C3%A1%2C%20vim%20do%20site%20da%20UnderHouse."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Fale conosco no WhatsApp"
@@ -130,6 +152,7 @@
       <p>UnderHouse. Cat&aacute;logo limpo, atendimento r&aacute;pido e compra pelo WhatsApp.</p>
     </footer>
 
+    <script src="products.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
