@@ -2,6 +2,7 @@ const whatsappNumber = window.whatsappNumber;
 const products = window.products || [];
 
 const productGrid = document.querySelector("#product-grid");
+const sportsGrid = document.querySelector("#sports-grid");
 const accessoryGrid = document.querySelector("#accessory-grid");
 const comingSoonGrid = document.querySelector("#coming-soon-grid");
 const searchInput = document.querySelector("#product-search");
@@ -78,13 +79,51 @@ const createProductCard = (product) => `
   </article>
 `;
 
-const renderProductList = (grid, productList, emptyMessage) => {
+const getProductBrand = (product) => {
+  const text = `${product.name} ${product.description} ${product.keywords}`.toLowerCase();
+  const brands = [
+    ["mertra", "Mertra"],
+    ["chrome hearts", "Chrome Hearts"],
+    ["5mc2", "5MC2"],
+    ["lacoste", "Lacoste"],
+    ["nike", "Nike"],
+    ["purple", "Purple"],
+    ["hellstar", "Hellstar"],
+    ["sp5der", "SP5DER"],
+    ["stussy", "Stussy"],
+  ];
+  const match = brands.find(([keyword]) => text.includes(keyword));
+  return match ? match[1] : "Outras marcas";
+};
+
+const renderProductList = (grid, productList, emptyMessage, options = {}) => {
   if (!grid) {
     return;
   }
 
   if (!productList.length) {
     grid.innerHTML = `<p class="empty-results">${emptyMessage}</p>`;
+    return;
+  }
+
+  if (options.groupByBrand) {
+    const groups = productList.reduce((result, product) => {
+      const brand = getProductBrand(product);
+      if (!result.has(brand)) {
+        result.set(brand, []);
+      }
+      result.get(brand).push(product);
+      return result;
+    }, new Map());
+
+    grid.innerHTML = [...groups.entries()]
+      .map(
+        ([brand, brandProducts]) => `
+          <div class="brand-heading">${brand}</div>
+          ${brandProducts.map(createProductCard).join("")}
+        `
+      )
+      .join("");
     return;
   }
 
@@ -101,10 +140,12 @@ const renderProducts = () => {
   });
 
   const stockProducts = filteredProducts.filter((product) => (product.category || "stock") === "stock");
+  const sportsProducts = filteredProducts.filter((product) => product.category === "sport");
   const accessoryProducts = filteredProducts.filter((product) => product.category === "accessory");
   const comingSoonProducts = filteredProducts.filter((product) => product.category === "coming-soon");
 
-  renderProductList(productGrid, stockProducts, "Nenhuma pe\u00e7a encontrada com essa busca.");
+  renderProductList(productGrid, stockProducts, "Nenhuma pe\u00e7a encontrada com essa busca.", { groupByBrand: true });
+  renderProductList(sportsGrid, sportsProducts, "Nenhuma pe\u00e7a esportiva encontrada com essa busca.");
   renderProductList(accessoryGrid, accessoryProducts, "Nenhum acess\u00f3rio encontrado com essa busca.");
   renderProductList(comingSoonGrid, comingSoonProducts, "A caminho do Brasil.");
 };
@@ -228,6 +269,10 @@ const handleProductGridClick = (event) => {
 };
 
 productGrid.addEventListener("click", handleProductGridClick);
+
+if (sportsGrid) {
+  sportsGrid.addEventListener("click", handleProductGridClick);
+}
 
 if (accessoryGrid) {
   accessoryGrid.addEventListener("click", handleProductGridClick);

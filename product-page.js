@@ -24,6 +24,10 @@ const getBackUrl = () => {
     return "index.html#em-breve";
   }
 
+  if (product.category === "sport") {
+    return "index.html#esportivo";
+  }
+
   return "index.html#estoque";
 };
 
@@ -76,10 +80,12 @@ const renderMissingProduct = () => {
 
 const renderProduct = () => {
   document.title = `${product.name} - UnderHouse`;
+  const galleryImages = product.detailImages || product.images;
+
   page.innerHTML = `
     <section class="product-detail" aria-labelledby="product-title">
-      <div class="product-gallery ${product.images.length > 1 ? "product-gallery-multiple" : ""}">
-        ${product.images
+      <div class="product-gallery ${galleryImages.length > 1 ? "product-gallery-multiple" : ""}">
+        ${galleryImages
           .map((image) => `<img src="${image}" alt="${product.name}" />`)
           .join("")}
       </div>
