@@ -86,7 +86,7 @@ const renderProduct = () => {
     <section class="product-detail" aria-labelledby="product-title">
       <div class="product-gallery ${galleryImages.length > 1 ? "product-gallery-multiple" : ""}">
         ${galleryImages
-          .map((image) => `<img src="${image}" alt="${product.name}" />`)
+          .map((image) => `<img src="${image}" alt="${product.name}" loading="lazy" />`)
           .join("")}
       </div>
 

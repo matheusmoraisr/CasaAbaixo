@@ -53,7 +53,8 @@ a {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -98,6 +99,7 @@ img {
 
 .nav-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: clamp(18px, 4vw, 48px);
   font-size: 12px;
@@ -366,11 +368,13 @@ img {
   letter-spacing: 1.8px;
   line-height: 1.2;
   text-transform: uppercase;
+  text-align: center;
+  white-space: normal;
 }
 
 .product-card {
   display: grid;
-  grid-template-rows: auto 262px 58px;
+  grid-template-rows: auto 1fr auto;
   height: 100%;
   min-height: 100%;
   overflow: hidden;
@@ -411,15 +415,15 @@ img {
 
 .product-info {
   display: grid;
-  grid-template-rows: 62px minmax(42px, 1fr) auto;
+  grid-template-rows: auto minmax(42px, 1fr) auto;
   gap: 9px;
-  height: 262px;
+  min-height: 262px;
   overflow: hidden;
   padding: 16px;
 }
 
 .product-info h3 {
-  margin: 8px 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-size: clamp(22px, 2.25vw, 31px);
   font-weight: 400;
@@ -594,6 +598,7 @@ img {
 }
 
 .cart-item p {
+  overflow-wrap: anywhere;
   margin: 3px 0 0;
   color: var(--muted);
   font-size: 12px;
@@ -716,6 +721,7 @@ img {
 
 .product-gallery img {
   width: 100%;
+  height: auto;
   max-height: 760px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -797,6 +803,8 @@ img {
 }
 
 .product-specs dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   color: #fff;
   font-size: 14px;
@@ -869,8 +877,14 @@ img {
 
 @media (max-width: 620px) {
   .nav {
+    grid-template-columns: 1fr;
     gap: 12px;
     padding: 12px 18px;
+  }
+
+  .brand,
+  .nav-whatsapp {
+    justify-self: center;
   }
 
   .logo-crop {
@@ -879,7 +893,10 @@ img {
   }
 
   .nav-links {
-    gap: 22px;
+    justify-content: center;
+    gap: 12px 18px;
+    font-size: 11px;
+    letter-spacing: 1.1px;
   }
 
   .nav-whatsapp {
@@ -960,15 +977,53 @@ img {
   }
 
   .product-card {
-    grid-template-rows: auto 278px auto;
+    grid-template-rows: auto 1fr auto;
   }
 
   .product-info {
-    height: 278px;
+    min-height: 0;
   }
 
   .whatsapp-float {
     right: 16px;
     bottom: 16px;
+  }
+}
+
+@media (max-width: 460px) {
+  .hero-content,
+  .product-detail-info,
+  .contact-band {
+    padding: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(56px, 18vw, 72px);
+  }
+
+  .hero p:not(.eyebrow) {
+    font-size: clamp(23px, 8vw, 30px);
+  }
+
+  .product-page-shell {
+    width: min(100% - 28px, 1260px);
+    padding-top: 34px;
+  }
+
+  .product-specs div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .card-actions {
+    padding: 0 12px 12px;
+  }
+
+  .product-info {
+    padding: 14px 12px;
+  }
+
+  .whatsapp-float {
+    max-width: calc(100% - 32px);
   }
 }
