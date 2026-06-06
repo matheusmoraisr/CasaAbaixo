@@ -12,7 +12,7 @@
   --red: #e10600;
   --whatsapp: #16a34a;
   --logo-source: url("Logo loja/underhouse-logo-transparent.png");
-  --hero-source: url("Logo loja/15e338ae3caad6cae7556e54f03ccdd2.jpg");
+  --hero-source: url("Logo loja/15e338ae3caad6cae7556e54f03ccdd2.png");
   --font-old: "Old London", "UnifrakturMaguntia", "UnifrakturCook", "Engravers Old English BT", Georgia, serif;
   --font-display: "Bebas Neue", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
   --font-body: "Montserrat", Arial, Helvetica, sans-serif;
@@ -177,10 +177,20 @@ img {
   border-right: 0;
   border-left: 0;
   border-radius: 0;
-  background-image: var(--hero-source);
-  background-position: center 42%;
-  background-size: cover;
+  background: #050505;
   box-shadow: 0 28px 90px rgba(0, 0, 0, 0.46);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-source);
+  background-position: center 45%;
+  background-size: cover;
+  filter: contrast(1.08) saturate(1.05) brightness(0.95);
+  transform: scale(1.01);
+  transform-origin: center;
 }
 
 .hero.underground-hero {
@@ -196,12 +206,15 @@ img {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.97), rgba(0, 0, 0, 0.63) 48%, rgba(0, 0, 0, 0.33));
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.625) 45%, rgba(0, 0, 0, 0.225)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.55));
 }
 
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   align-self: end;
   max-width: 760px;
   padding: clamp(24px, 5vw, 58px);
@@ -876,6 +889,9 @@ img {
   .hero {
     width: 100%;
     min-height: 610px;
+  }
+
+  .hero::after {
     background-position: center top;
   }
 
@@ -889,7 +905,9 @@ img {
   }
 
   .hero::before {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 1) 58%, rgba(0, 0, 0, 1));
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.275), rgba(0, 0, 0, 1) 58%, rgba(0, 0, 0, 1)),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
   }
 
   .hero-content {
